@@ -8,6 +8,7 @@ import { C, SIGNAL, Signal, T } from './theme';
 import { GradeScale, Icon, SeverityTag, severityColor } from './ui';
 import { MetricKey, liveStore, scannedList } from './api';
 import { TopBar } from './live';
+import { demoParam } from './demo';
 import type { RootStack } from './screens';
 
 const CONDITION_ROWS: { key: MetricKey; name: string }[] = [
@@ -70,8 +71,8 @@ function Tag({ text, tone }: { text: string; tone: Signal | null }) {
 
 export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStack, 'LiveResult'>) {
   const insets = useSafeAreaInsets();
-  const [more, setMore] = useState(false);
-  const [showScore, setShowScore] = useState(false); // 점수는 사용자가 보겠다고 할 때만 등급 옆에 함께 보여 준다
+  const [more, setMore] = useState(demoParam('more') !== null);
+  const [showScore, setShowScore] = useState(demoParam('score') !== null); // 점수는 사용자가 보겠다고 할 때만 등급 옆에 함께 보여 준다
   const [copied, setCopied] = useState(false);
   const [, redraw] = useState(0);
   const r = liveStore.result;

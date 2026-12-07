@@ -167,6 +167,26 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === '/api/saved') {
+    // 발표자료용: 저장해 둔 스캔 결과를 웹 화면으로 다시 보여 줄 때 쓴다 (결과뿐이고 사진은 없다)
+    const list = Object.values(cache)
+      .sort((a, b) => b.at - a.at)
+      .map((v) => v.result);
+    try {
+      list.push(JSON.parse(fs.readFileSync(path.join(here, 'last-test.json'), 'utf8')));
+    } catch {
+      // 시험 결과 파일이 없으면 넘어간다
+    }
+    if (MOCK) {
+      // 모의 모드에서는 판매자 점검 화면을 볼 수 있게 모의 점검 결과를 맨 앞에 둔다
+      const seller = await scan([], 'seller', { price: '89,000원', desc: '' });
+      seller.record = { code: 'A7K2Q', at: new Date().toISOString() };
+      list.unshift(seller);
+    }
+    sendJson(res, 200, list);
+    return;
+  }
+
   if (pathname === '/api/scan' && req.method === 'POST') {
     try {
       const now = Date.now();
