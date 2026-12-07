@@ -1,0 +1,245 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"><style>* { margin: 0 } body { font: 32px/1.2 sans-serif; background:#888; }
+.wrap{width:1920px;height:1080px;margin:0 0 40px 0;}
+.wrap > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate }
+aside{display:none!important}
+p, li, h1, h2, h3 { overflow-wrap: break-word; }
+x-shape{display:block;border-radius:50%}
+body{zoom:0.42}
+</style><style>/* 당근 안심 스캐너 발표 — 종이색 바탕, 먹색 글자, 당근색 하나.
+   상자와 그림자 대신 가는 선과 글자 크기로 구분한다. */
+
+section {
+  padding: 128px 128px 160px;
+  background: #F7F4EE;
+  color: #1A1C20;
+  font-family: 'IBM Plex Sans KR', Arial, sans-serif;
+}
+
+h1 { font-size: 112px; font-weight: 700; line-height: 1.18; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.2; letter-spacing: -1.5px; margin-top: 18px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; }
+p { font-size: 30px; line-height: 1.5; }
+
+.kicker { font-size: 24px; font-weight: 600; line-height: 1.3; color: #B84A00; }
+.body { margin-top: 52px; }
+.sub { color: #4F5663; }
+.small { font-size: 24px; line-height: 1.5; color: #6E737C; }
+.label { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; }
+
+/* 아래 줄: 캠페인 이름과 쪽 번호 */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .mark { font-size: 24px; line-height: 1.2; color: #6E737C; }
+
+.cols { display: flex; gap: 96px; }
+
+/* 휴대폰 화면 */
+.phone { border: 6px solid #1A1C20; border-radius: 30px; object-fit: cover; }
+
+/* ── 표지 ── */
+.cover { padding: 128px; }
+.cover .field { position: absolute; left: 1150px; top: 0; width: 770px; height: 1080px; background: #FF6600; }
+.cover .hero { position: absolute; left: 1345px; top: 122px; width: 380px; height: 822px; border: 8px solid #1A1C20; border-radius: 44px; object-fit: cover; }
+.cover .text { width: 940px; }
+.cover h1 { margin-top: 150px; }
+.cover .name { font-size: 44px; font-weight: 700; line-height: 1.3; margin-top: 56px; }
+.cover .lead { width: 760px; margin-top: 14px; color: #4F5663; }
+.cover .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.cover .who .names { font-size: 32px; font-weight: 600; line-height: 1.4; }
+
+/* ── 문제 ── */
+.problem .left { width: 640px; }
+.problem .big { font-size: 168px; font-weight: 700; line-height: 1.1; letter-spacing: -4px; color: #FF6600; margin-top: 4px; }
+.problem .quote { margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.problem .quote .say { font-size: 30px; font-weight: 600; line-height: 1.4; }
+.problem .steps { width: 928px; }
+.step { display: grid; grid-template-columns: 76px 1fr; padding: 23px 0; border-top: 2px solid #D6D1C6; }
+.step .num { font-size: 40px; font-weight: 700; line-height: 1.3; color: #6E737C; }
+.step .desc { font-size: 30px; line-height: 1.5; color: #4F5663; }
+.step-hot .num { color: #D9342A; }
+.step-hot h3 { color: #D9342A; }
+
+/* ── 타깃과 인사이트 ── */
+.insight .target { width: 720px; }
+.insight .target h3 { font-size: 48px; margin-top: 10px; }
+.insight .target .sub { margin-top: 16px; }
+.insight .minds { width: 848px; }
+.mind { padding: 26px 0 30px; border-top: 2px solid #D6D1C6; }
+.mind .say { font-size: 46px; font-weight: 700; line-height: 1.35; margin-top: 6px; }
+.insight .core { margin-top: 56px; padding-top: 30px; border-top: 3px solid #1A1C20; }
+.insight .core .say { font-size: 58px; font-weight: 700; line-height: 1.35; margin-top: 8px; }
+
+/* ── 페르소나 ── */
+.persona .who { width: 560px; }
+.persona .who h3 { font-size: 56px; }
+.persona .who .sub { margin-top: 10px; }
+.persona .who .say { font-size: 34px; font-weight: 600; line-height: 1.45; margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.persona .who .small { margin-top: 36px; }
+.persona .facts { width: 1008px; }
+.fact { display: grid; grid-template-columns: 210px 1fr; padding: 20px 0; border-top: 2px solid #D6D1C6; }
+.fact h3 { font-size: 32px; }
+.fact ul { font-size: 28px; line-height: 1.55; color: #1A1C20; padding-left: 30px; }
+
+/* ── 여정 ── */
+.journey { display: grid; grid-template-columns: 200px 293px 293px 293px 293px 292px; margin-top: 40px; }
+.journey .rowlabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding: 14px 0; border-top: 2px solid #D6D1C6; }
+.journey .cell { font-size: 26px; line-height: 1.45; padding: 12px 18px 14px; border-top: 2px solid #D6D1C6; }
+.journey .stage { font-size: 32px; font-weight: 700; line-height: 1.3; padding: 14px 18px; border-top: 2px solid #D6D1C6; }
+.journey .hot { background: #FBE6DE; }
+.journey .feel { color: #4F5663; }
+.journey .pain { color: #D9342A; }
+.journey .chance { font-weight: 600; }
+.journey .curvelabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding-top: 44px; }
+.journey .curve { grid-column: 2 / 7; }
+
+/* ── 아이디어 (당근색 바탕) ── */
+.idea { background: #FF6600; }
+.idea .kicker { color: #1A1C20; }
+.idea h1 { font-size: 128px; margin-top: 22px; }
+.idea .lead { font-size: 40px; font-weight: 500; line-height: 1.45; width: 1500px; margin-top: 30px; }
+.idea .steps { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 150px; }
+.idea .when { border-top: 4px solid #1A1C20; padding-top: 20px; }
+.idea .when .label { color: #1A1C20; }
+.idea .when .what { font-size: 34px; font-weight: 700; line-height: 1.45; margin-top: 10px; }
+.idea .foot .mark { color: #1A1C20; }
+
+/* ── 여섯 가지와 신호등 ── */
+.how .bars { width: 860px; }
+.how .group { margin-top: 26px; }
+.bar { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; height: 54px; }
+.bar .name { font-size: 30px; font-weight: 600; line-height: 1.3; }
+.bar .track { height: 14px; border-radius: 7px; background: #E2DDD2; }
+.bar .fill { height: 14px; border-radius: 7px; }
+.bar .score { font-size: 30px; font-weight: 700; line-height: 1.3; text-align: right; }
+.c-red { color: #D9342A; }
+.c-amber { color: #A86400; }
+.c-green { color: #0B8554; }
+.bg-red { background: #D9342A; }
+.bg-amber { background: #E39A1F; }
+.bg-green { background: #0B8554; }
+.how .note { margin-top: 30px; }
+.how .signals { width: 708px; }
+.signal { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 26px 0; border-top: 2px solid #D6D1C6; }
+.signal h3 { font-size: 44px; }
+.signal .when { font-size: 28px; font-weight: 600; line-height: 1.4; margin-top: 4px; }
+.signal .means { font-size: 26px; line-height: 1.45; color: #4F5663; }
+.lamp { display: flex; gap: 10px; align-items: center; justify-content: center; width: 164px; height: 64px; border-radius: 32px; background: #14161A; }
+.lamp x-shape { width: 36px; height: 36px; }
+.off { background: #3A3E46; }
+
+/* ── 화면 흐름 ── */
+.flow .screens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 30px; }
+.flow .phone { width: 220px; height: 476px; }
+.flow .cap { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 16px; }
+.flow .capsub { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+
+/* ── 디테일 ── */
+.detail .points { width: 640px; }
+.point { padding: 18px 0 20px; border-top: 2px solid #D6D1C6; }
+.point h3 { font-size: 36px; }
+.point .desc { font-size: 26px; line-height: 1.5; color: #4F5663; margin-top: 6px; }
+.detail .shots { display: flex; gap: 32px; }
+.detail .phone { width: 270px; height: 584px; }
+
+/* ── 기대 효과 ── */
+.outcome .change { width: 720px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.pair .head { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; padding-bottom: 12px; }
+.pair .before { font-size: 30px; line-height: 1.4; color: #6E737C; padding: 16px 0; border-top: 2px solid #D6D1C6; }
+.pair .after { font-size: 30px; font-weight: 700; line-height: 1.4; padding: 16px 0; border-top: 3px solid #FF6600; }
+.outcome .seller { margin-top: 36px; }
+.outcome .seller .say { font-size: 28px; line-height: 1.5; margin-top: 6px; }
+.outcome .measure { width: 848px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 12px; }
+.kpi { padding: 16px 0 18px; border-top: 2px solid #D6D1C6; }
+.kpi h3 { font-size: 30px; }
+.kpi .desc { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+.outcome .todo { margin-top: 28px; padding-top: 20px; border-top: 3px solid #1A1C20; }
+.outcome .todo .say { font-size: 26px; line-height: 1.5; margin-top: 6px; }
+
+/* ── 마무리 (어두운 바탕) ── */
+.close { background: #14161A; color: #F7F4EE; padding: 128px; }
+.close h1 { margin-top: 180px; }
+.close .name { font-size: 44px; font-weight: 700; line-height: 1.3; color: #FF6600; margin-top: 48px; }
+.close .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.close .who .thanks { font-size: 32px; font-weight: 600; line-height: 1.4; }
+.close .who .small { color: #A9ADB5; }
+.close .biglamp { position: absolute; left: 1290px; top: 452px; display: flex; gap: 28px; align-items: center; justify-content: center; width: 500px; height: 176px; border-radius: 88px; background: #25282E; }
+.close .biglamp x-shape { width: 112px; height: 112px; }
+.close .on { background: #12B76A; }
+</style><div class="wrap"><section id="persona" class="persona" data-transition="fade">
+<p class="kicker">03 페르소나</p>
+<h2>확신 없이 나가고, 거절 못 하고 돌아옵니다</h2>
+<div class="cols body">
+<div class="who">
+<h3>박서림, 27세</h3>
+<p class="sub">직장인 2년 차 · 서울 동작구 상도동</p>
+<p class="sub">당근 월 4~5회 · 직거래 선호</p>
+<p class="say">“사진엔 멀쩡해 보였는데, 막상 앞에서 안 산다고는 못 하겠더라고요.”</p>
+<p class="small">가상 인물입니다. 브리프의 타깃 정의를 바탕으로 만들었습니다.</p>
+</div>
+<div class="facts">
+<div class="fact"><h3>원하는 것</h3><ul><li>상태 좋은 중고를 합리적인 값에 사기</li><li>한 번 나가면 헛걸음 없이 끝내기</li><li>동네 이웃과 얼굴 붉히지 않기</li></ul></div>
+<div class="fact"><h3>불편한 점</h3><ul><li>사진만으로는 변색과 사용감을 알 수 없다</li><li>판매자 설명 말고는 확인할 방법이 없다</li><li>현장에서 하자를 봐도 거절하지 못한다</li></ul></div>
+<div class="fact"><h3>하는 행동</h3><ul><li>매물 사진을 몇 번이고 확대해 본다</li><li>“하자 없나요?” 하고 채팅으로 다시 묻는다</li><li>매너온도를 보고 판매자를 믿을지 정한다</li></ul></div>
+</div>
+</div>
+<div class="foot"><p class="mark">당근 안심 스캐너 · 6조</p><p class="mark">04 / 11</p></div>
+<aside>박서림 씨를 소개합니다. 브리프의 타깃을 바탕으로 만든 가상 인물입니다. 스물일곱 살 직장인이고, 한 달에 네댓 번 당근을 씁니다. 바라는 건 단순합니다. 헛걸음하지 않고, 이웃과 얼굴 붉히지 않고 거래를 끝내는 것입니다. 그런데 사진으로는 상태를 알 수 없고, 막상 만나면 거절을 못 합니다.</aside>
+</section>
+</div>
+<div class="wrap"><section id="journey" data-transition="fade">
+<p class="kicker">04 지금의 거래 과정</p>
+<h2>만나는 순간, 기대가 꺾입니다</h2>
+<div class="journey">
+<p class="curvelabel">기분</p>
+<svg class="curve" width="1464" height="120" viewBox="0 0 1464 120" aria-label="기분 곡선. 매물 탐색과 약속까지는 높고, 현장 확인에서 떨어져 눈치 구매에서 가장 낮다.">
+<polyline points="146,28 439,36 732,76 1025,100 1318,88" fill="none" stroke="#1A1C20" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="146" cy="28" r="11" fill="#1A1C20"/>
+<circle cx="439" cy="36" r="11" fill="#1A1C20"/>
+<circle cx="732" cy="76" r="11" fill="#D9342A"/>
+<circle cx="1025" cy="100" r="11" fill="#D9342A"/>
+<circle cx="1318" cy="88" r="11" fill="#D9342A"/>
+</svg>
+<p class="rowlabel">단계</p>
+<p class="stage">매물 탐색</p>
+<p class="stage">채팅·약속</p>
+<p class="stage hot">현장 확인</p>
+<p class="stage hot">눈치 구매</p>
+<p class="stage">사용·수리</p>
+<p class="rowlabel">속마음</p>
+<p class="cell feel">“이 가격이면 득템!”</p>
+<p class="cell feel">“하자 없대, 내일 만나요”</p>
+<p class="cell feel hot">“어? 사진이랑 다른데…”</p>
+<p class="cell feel hot">“안 산다고 하기 민망해…”</p>
+<p class="cell feel">“수리비가 더 나오네…”</p>
+<p class="rowlabel">막히는 점</p>
+<p class="cell pain">사진만으론 변색과 사용감을 모른다</p>
+<p class="cell pain">판매자 말에만 기댄다</p>
+<p class="cell pain hot">못 본 하자를 현장에서 본다</p>
+<p class="cell pain hot">마주 보고는 거절하지 못한다</p>
+<p class="cell pain">수리비가 새 제품 값을 넘는다</p>
+<p class="rowlabel">기회</p>
+<p class="cell chance">탐색할 때 AI로 상태를 진단한다</p>
+<p class="cell chance">근거를 갖고 묻고 값을 제안한다</p>
+<p class="cell chance hot">만나기 전에 차이를 확인한다</p>
+<p class="cell chance hot">거절하고 조정할 명분이 생긴다</p>
+<p class="cell chance">손해를 미리 막는다</p>
+</div>
+<div class="foot"><p class="mark">당근 안심 스캐너 · 6조</p><p class="mark">05 / 11</p></div>
+<aside>서림 씨의 거래를 순서대로 따라가 봤습니다. 매물을 찾고 약속을 잡을 때까지는 기대가 큽니다. 실물을 확인하는 순간 기분이 꺾이고, 눈치 보며 결제할 때 가장 낮아집니다. 문제는 만난 자리에서 생기는데, 그 자리에서는 이미 손쓰기 어렵습니다. 그래서 해결은 그 전, 매물을 찾는 단계에 두었습니다. 맨 아래 줄이 저희 아이디어의 출발점입니다.</aside>
+</section>
+</div>
+<div class="wrap"><section id="idea" class="idea" data-transition="fade">
+<p class="kicker">05 아이디어</p>
+<h1>당근 안심 스캐너</h1>
+<p class="lead">온라인에서 본 것과 실물의 차이를 만나기 전에 확인하고, 거절하거나 값을 조정할 수 있게 돕습니다.</p>
+<div class="steps">
+<div class="when"><p class="label">언제</p><p class="what">매물 사진을 보다가 상태가 긴가민가할 때</p></div>
+<div class="when"><p class="label">무엇을</p><p class="what">사진을 누르거나 [AI 안심 스캔]을 누릅니다</p></div>
+<div class="when"><p class="label">그러면</p><p class="what">AI가 여섯 가지를 살펴 신호등으로 답합니다</p></div>
+<div class="when"><p class="label">그래서</p><p class="what">물을지, 깎을지, 거절할지를 만나기 전에 정합니다</p></div>
+</div>
+<div class="foot"><p class="mark">당근 안심 스캐너 · 6조</p><p class="mark">06 / 11</p></div>
+<aside>그렇게 만든 것이 당근 안심 스캐너입니다. 전하려는 말은 하나입니다. 온라인에서 본 것과 실물의 차이를 만나기 전에 확인하자는 것입니다. 쓰는 법도 짧습니다. 사진을 보다가 상태가 긴가민가하면 사진을 누릅니다. AI가 살펴보고 신호등으로 답합니다. 그러면 물어볼지, 깎을지, 거절할지를 만나기 전에 정할 수 있습니다.</aside>
+</section>
+</div>

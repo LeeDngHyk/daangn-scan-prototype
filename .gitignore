@@ -3,6 +3,13 @@
 # dependencies
 node_modules/
 
+# 서버 비밀 값 (API 키)
+server/.env
+
+# 서버가 실행 중에 만드는 자료 (스캔 결과 저장, 판매자 점검 기록)
+server/scan-cache.json
+server/records.json
+
 # Expo
 .expo/
 dist/
@@ -39,3 +46,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# 발표자료를 내보낼 때 생긴 브라우저 프로필 (올리지 않는다)
+deck-src/out/.edge/

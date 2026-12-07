@@ -1,0 +1,196 @@
+/* 당근 안심 스캐너 발표 — 종이색 바탕, 먹색 글자, 당근색 하나.
+   상자와 그림자 대신 가는 선과 글자 크기로 구분한다. */
+
+section {
+  padding: 128px 128px 160px;
+  background: #F7F4EE;
+  color: #1A1C20;
+  font-family: 'IBM Plex Sans KR', Arial, sans-serif;
+}
+
+h1 { font-size: 112px; font-weight: 700; line-height: 1.18; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.2; letter-spacing: -1.5px; margin-top: 18px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; }
+p { font-size: 30px; line-height: 1.5; }
+
+.kicker { font-size: 24px; font-weight: 600; line-height: 1.3; color: #B84A00; }
+.body { margin-top: 52px; }
+.sub { color: #4F5663; }
+.small { font-size: 24px; line-height: 1.5; color: #6E737C; }
+.label { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; }
+
+/* 아래 줄: 캠페인 이름과 쪽 번호 */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .mark { font-size: 24px; line-height: 1.2; color: #6E737C; }
+
+.cols { display: flex; gap: 96px; }
+
+/* 휴대폰 화면 */
+.phone { border: 6px solid #1A1C20; border-radius: 30px; object-fit: cover; }
+
+/* ── 표지 ── */
+.cover { padding: 128px; }
+.cover .field { position: absolute; left: 1150px; top: 0; width: 770px; height: 1080px; background: #EBE4D6; }
+.cover .hero { position: absolute; left: 1345px; top: 122px; width: 380px; height: 822px; border: 8px solid #1A1C20; border-radius: 44px; object-fit: cover; }
+.cover .text { width: 940px; }
+.cover h1 { margin-top: 150px; }
+.cover .name { font-size: 44px; font-weight: 700; line-height: 1.3; margin-top: 56px; }
+.cover .lead { width: 760px; margin-top: 14px; color: #4F5663; }
+.cover .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.cover .who .names { font-size: 32px; font-weight: 600; line-height: 1.4; }
+
+/* ── 문제 ── */
+.problem .left { width: 640px; }
+.problem .big { font-size: 168px; font-weight: 700; line-height: 1.1; letter-spacing: -4px; color: #FF6600; margin-top: 4px; }
+.problem .quote { margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.problem .quote .say { font-size: 30px; font-weight: 600; line-height: 1.4; }
+.problem .steps { width: 928px; }
+.step { display: grid; grid-template-columns: 76px 1fr; padding: 23px 0; border-top: 2px solid #D6D1C6; }
+.step .num { font-size: 40px; font-weight: 700; line-height: 1.3; color: #6E737C; }
+.step .desc { font-size: 30px; line-height: 1.5; color: #4F5663; }
+.step-hot .num { color: #D9342A; }
+.step-hot h3 { color: #D9342A; }
+
+/* ── 타깃과 인사이트 ── */
+.insight .target { width: 720px; }
+.insight .target h3 { font-size: 48px; margin-top: 10px; }
+.insight .target .sub { margin-top: 16px; }
+.insight .minds { width: 848px; }
+.mind { padding: 26px 0 30px; border-top: 2px solid #D6D1C6; }
+.mind .say { font-size: 46px; font-weight: 700; line-height: 1.35; margin-top: 6px; }
+.insight .core { margin-top: 56px; padding-top: 30px; border-top: 3px solid #1A1C20; }
+.insight .core .say { font-size: 58px; font-weight: 700; line-height: 1.35; margin-top: 8px; }
+
+/* ── 페르소나 ── */
+.persona .who { width: 560px; }
+.persona .who h3 { font-size: 56px; }
+.persona .who .sub { margin-top: 10px; }
+.persona .who .say { font-size: 34px; font-weight: 600; line-height: 1.45; margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.persona .who .small { margin-top: 36px; }
+.persona .facts { width: 1008px; }
+.fact { display: grid; grid-template-columns: 210px 1fr; padding: 20px 0; border-top: 2px solid #D6D1C6; }
+.fact h3 { font-size: 32px; }
+.fact ul { font-size: 28px; line-height: 1.55; color: #1A1C20; padding-left: 30px; }
+
+/* ── 여정 ── */
+.journey { display: grid; grid-template-columns: 200px 293px 293px 293px 293px 292px; margin-top: 24px; }
+.journey .rowlabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding: 14px 0; border-top: 2px solid #D6D1C6; }
+.journey .cell { font-size: 26px; line-height: 1.45; padding: 12px 18px 14px; border-top: 2px solid #D6D1C6; }
+.journey .stage { font-size: 32px; font-weight: 700; line-height: 1.3; padding: 14px 18px; border-top: 2px solid #D6D1C6; }
+.journey .hot { background: #FBE6DE; }
+.journey .feel { color: #4F5663; }
+.journey .pain { color: #D9342A; }
+.journey .chance { font-weight: 600; }
+.journey .curvelabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding-top: 44px; }
+.journey .curve { grid-column: 2 / 7; }
+
+/* ── 아이디어 (당근색 바탕) ── */
+.idea { background: #1D1F23; color: #F3EFE7; }
+.idea .kicker { color: #FF9A57; }
+.idea h1 { margin-top: 22px; }
+.idea .lead { font-size: 36px; line-height: 1.45; width: 1400px; margin-top: 30px; color: #C9CCD2; }
+.idea .steps { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 70px; }
+.idea .when { border-top: 2px solid #5A5E66; padding-top: 20px; }
+.idea .when .label { color: #A9ADB5; }
+.idea .when .what { font-size: 34px; font-weight: 700; line-height: 1.45; margin-top: 10px; }
+.idea .foot .mark { color: #A9ADB5; }
+
+/* ── 매물 하나 ── */
+.listing .phone { width: 270px; height: 584px; }
+.listing .says { width: 1200px; }
+.listing .quote { font-size: 64px; font-weight: 700; line-height: 1.35; letter-spacing: -1px; margin-top: 14px; }
+.listing .price { font-size: 52px; font-weight: 700; line-height: 1.3; margin-top: 44px; }
+.listing .ask { margin-top: 12px; color: #4F5663; }
+
+/* ── 실물 ── */
+.reality .shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.reality .frame { width: 460px; height: 460px; border-radius: 20px; overflow: hidden; }
+.reality .cap { font-size: 34px; font-weight: 700; line-height: 1.3; margin-top: 20px; }
+.reality .capsub { font-size: 26px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+
+/* ── 거절하지 못한다 ── */
+.refuse .stat { width: 720px; }
+.refuse .big { font-size: 150px; font-weight: 700; line-height: 1.1; letter-spacing: -4px; color: #E2570B; margin-top: 4px; }
+.refuse .minds { width: 848px; }
+.refuse .core { margin-top: 56px; padding-top: 30px; border-top: 3px solid #1A1C20; }
+.refuse .core .say { font-size: 58px; font-weight: 700; line-height: 1.35; margin-top: 8px; }
+
+/* ── 핵심 화면: 설명과 판단을 나란히 ── */
+.compare .side { width: 1100px; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.versus .party { border-top: 3px solid #1A1C20; padding-top: 18px; }
+.versus .claim { font-size: 50px; font-weight: 700; line-height: 1.3; margin-top: 8px; }
+.versus .ai { color: #D9342A; }
+.compare .gap { font-size: 30px; font-weight: 600; line-height: 1.4; color: #D9342A; margin-top: 26px; }
+.rules { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 32px; margin-top: 44px; }
+.rules .rule { border-top: 2px solid #D6D1C6; padding-top: 16px; }
+.rules h3 { font-size: 30px; }
+.rules .desc { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+.compare .phone { width: 270px; height: 584px; }
+
+.journey-note { margin-top: 14px; color: #4F5663; }
+
+/* ── 여섯 가지와 신호등 ── */
+.how .bars { width: 860px; }
+.how .group { margin-top: 26px; }
+.bar { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; height: 54px; }
+.bar .name { font-size: 30px; font-weight: 600; line-height: 1.3; }
+.bar .track { height: 14px; border-radius: 7px; background: #E2DDD2; }
+.bar .fill { height: 14px; border-radius: 7px; }
+.bar .score { font-size: 30px; font-weight: 700; line-height: 1.3; text-align: right; }
+.c-red { color: #D9342A; }
+.c-amber { color: #A86400; }
+.c-green { color: #0B8554; }
+.bg-red { background: #D9342A; }
+.bg-amber { background: #E39A1F; }
+.bg-green { background: #0B8554; }
+.how .note { margin-top: 30px; }
+.how .signals { width: 708px; }
+.signal { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 26px 0; border-top: 2px solid #D6D1C6; }
+.signal h3 { font-size: 44px; }
+.signal .when { font-size: 28px; font-weight: 600; line-height: 1.4; margin-top: 4px; }
+.signal .means { font-size: 26px; line-height: 1.45; color: #4F5663; }
+.lamp { display: flex; gap: 10px; align-items: center; justify-content: center; width: 164px; height: 64px; border-radius: 32px; background: #14161A; }
+.lamp x-shape { width: 36px; height: 36px; }
+.off { background: #3A3E46; }
+
+/* ── 화면 흐름 ── */
+.flow .screens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 30px; }
+.flow .phone { width: 220px; height: 476px; }
+.flow .cap { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 16px; }
+.flow .capsub { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+
+/* ── 디테일 ── */
+.detail .points { width: 640px; }
+.point { padding: 18px 0 20px; border-top: 2px solid #D6D1C6; }
+.point h3 { font-size: 36px; }
+.point .desc { font-size: 26px; line-height: 1.5; color: #4F5663; margin-top: 6px; }
+.detail .shots { display: flex; gap: 32px; }
+.detail .phone { width: 270px; height: 584px; }
+
+/* ── 기대 효과 ── */
+.outcome .change { width: 720px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.pair .head { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; padding-bottom: 12px; }
+.pair .before { font-size: 30px; line-height: 1.4; color: #6E737C; padding: 16px 0; border-top: 2px solid #D6D1C6; }
+.pair .after { font-size: 30px; font-weight: 700; line-height: 1.4; padding: 16px 0; border-top: 3px solid #E2570B; }
+.outcome .seller { margin-top: 36px; }
+.outcome .seller .say { font-size: 28px; line-height: 1.5; margin-top: 6px; }
+.outcome .measure { width: 848px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 12px; }
+.kpi { padding: 16px 0 18px; border-top: 2px solid #D6D1C6; }
+.kpi h3 { font-size: 30px; }
+.kpi .desc { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+.outcome .todo { margin-top: 28px; padding-top: 20px; border-top: 3px solid #1A1C20; }
+.outcome .todo .say { font-size: 26px; line-height: 1.5; margin-top: 6px; }
+
+/* ── 마무리 (어두운 바탕) ── */
+.close { background: #14161A; color: #F7F4EE; padding: 128px; }
+.close h1 { margin-top: 180px; }
+.close .name { font-size: 44px; font-weight: 700; line-height: 1.3; color: #FF9A57; margin-top: 48px; }
+.close .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.close .who .thanks { font-size: 32px; font-weight: 600; line-height: 1.4; }
+.close .who .small { color: #A9ADB5; }
+.close .biglamp { position: absolute; left: 1290px; top: 452px; display: flex; gap: 28px; align-items: center; justify-content: center; width: 500px; height: 176px; border-radius: 88px; background: #25282E; }
+.close .biglamp x-shape { width: 112px; height: 112px; }
+.close .on { background: #12B76A; }

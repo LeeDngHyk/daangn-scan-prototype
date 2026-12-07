@@ -1,0 +1,22 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-17T07:40:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "당근 안심 스캐너 발표",
+  "cover": "cover",
+  "order": ["cover", "listing", "reality", "refuse", "journey", "idea", "flow", "how", "compare", "outcome", "close"],
+  "sections": {
+    "s1": { "description": "캠페인 이름과 발표자를 소개한다.", "start": "cover" },
+    "s2": { "description": "에어팟 매물 하나로, 사진만 보고 나갔다가 거절하지 못하고 사게 되는 문제를 보여 준다.", "start": "listing" },
+    "s3": { "description": "당근 안심 스캐너가 같은 매물을 어떻게 바꾸는지 화면으로 보여 준다.", "start": "idea" },
+    "s4": { "description": "기대하는 변화와 확인할 지표, 남은 과제를 말하고 마친다.", "start": "outcome" }
+  },
+  "faces": {
+    "ibm-plex-sans-kr": {
+      "family": "IBM Plex Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

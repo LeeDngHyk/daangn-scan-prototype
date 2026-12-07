@@ -1,0 +1,217 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"><style>* { margin: 0 } body { font: 32px/1.2 sans-serif; background:#888; }
+.wrap{width:1920px;height:1080px;margin:0 0 40px 0;}
+.wrap > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate }
+aside{display:none!important}
+p, li, h1, h2, h3 { overflow-wrap: break-word; }
+x-shape{display:block;border-radius:50%}
+body{zoom:0.42}
+</style><style>/* 당근 안심 스캐너 발표 — 종이색 바탕, 먹색 글자, 당근색 하나.
+   상자와 그림자 대신 가는 선과 글자 크기로 구분한다. */
+
+section {
+  padding: 128px 128px 160px;
+  background: #F7F4EE;
+  color: #1A1C20;
+  font-family: 'IBM Plex Sans KR', Arial, sans-serif;
+}
+
+h1 { font-size: 112px; font-weight: 700; line-height: 1.18; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.2; letter-spacing: -1.5px; margin-top: 18px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; }
+p { font-size: 30px; line-height: 1.5; }
+
+.kicker { font-size: 24px; font-weight: 600; line-height: 1.3; color: #B84A00; }
+.body { margin-top: 52px; }
+.sub { color: #4F5663; }
+.small { font-size: 24px; line-height: 1.5; color: #6E737C; }
+.label { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; }
+
+/* 아래 줄: 캠페인 이름과 쪽 번호 */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .mark { font-size: 24px; line-height: 1.2; color: #6E737C; }
+
+.cols { display: flex; gap: 96px; }
+
+/* 휴대폰 화면 */
+.phone { border: 6px solid #1A1C20; border-radius: 30px; object-fit: cover; }
+
+/* ── 표지 ── */
+.cover { padding: 128px; }
+.cover .field { position: absolute; left: 1150px; top: 0; width: 770px; height: 1080px; background: #FF6600; }
+.cover .hero { position: absolute; left: 1345px; top: 122px; width: 380px; height: 822px; border: 8px solid #1A1C20; border-radius: 44px; object-fit: cover; }
+.cover .text { width: 940px; }
+.cover h1 { margin-top: 150px; }
+.cover .name { font-size: 44px; font-weight: 700; line-height: 1.3; margin-top: 56px; }
+.cover .lead { width: 760px; margin-top: 14px; color: #4F5663; }
+.cover .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.cover .who .names { font-size: 32px; font-weight: 600; line-height: 1.4; }
+
+/* ── 문제 ── */
+.problem .left { width: 640px; }
+.problem .big { font-size: 168px; font-weight: 700; line-height: 1.1; letter-spacing: -4px; color: #FF6600; margin-top: 4px; }
+.problem .quote { margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.problem .quote .say { font-size: 30px; font-weight: 600; line-height: 1.4; }
+.problem .steps { width: 928px; }
+.step { display: grid; grid-template-columns: 76px 1fr; padding: 23px 0; border-top: 2px solid #D6D1C6; }
+.step .num { font-size: 40px; font-weight: 700; line-height: 1.3; color: #6E737C; }
+.step .desc { font-size: 30px; line-height: 1.5; color: #4F5663; }
+.step-hot .num { color: #D9342A; }
+.step-hot h3 { color: #D9342A; }
+
+/* ── 타깃과 인사이트 ── */
+.insight .target { width: 720px; }
+.insight .target h3 { font-size: 48px; margin-top: 10px; }
+.insight .target .sub { margin-top: 16px; }
+.insight .minds { width: 848px; }
+.mind { padding: 26px 0 30px; border-top: 2px solid #D6D1C6; }
+.mind .say { font-size: 46px; font-weight: 700; line-height: 1.35; margin-top: 6px; }
+.insight .core { margin-top: 56px; padding-top: 30px; border-top: 3px solid #1A1C20; }
+.insight .core .say { font-size: 58px; font-weight: 700; line-height: 1.35; margin-top: 8px; }
+
+/* ── 페르소나 ── */
+.persona .who { width: 560px; }
+.persona .who h3 { font-size: 56px; }
+.persona .who .sub { margin-top: 10px; }
+.persona .who .say { font-size: 34px; font-weight: 600; line-height: 1.45; margin-top: 36px; padding-left: 24px; border-left: 6px solid #FF6600; }
+.persona .who .small { margin-top: 36px; }
+.persona .facts { width: 1008px; }
+.fact { display: grid; grid-template-columns: 210px 1fr; padding: 20px 0; border-top: 2px solid #D6D1C6; }
+.fact h3 { font-size: 32px; }
+.fact ul { font-size: 28px; line-height: 1.55; color: #1A1C20; padding-left: 30px; }
+
+/* ── 여정 ── */
+.journey { display: grid; grid-template-columns: 200px 293px 293px 293px 293px 292px; margin-top: 40px; }
+.journey .rowlabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding: 14px 0; border-top: 2px solid #D6D1C6; }
+.journey .cell { font-size: 26px; line-height: 1.45; padding: 12px 18px 14px; border-top: 2px solid #D6D1C6; }
+.journey .stage { font-size: 32px; font-weight: 700; line-height: 1.3; padding: 14px 18px; border-top: 2px solid #D6D1C6; }
+.journey .hot { background: #FBE6DE; }
+.journey .feel { color: #4F5663; }
+.journey .pain { color: #D9342A; }
+.journey .chance { font-weight: 600; }
+.journey .curvelabel { font-size: 24px; font-weight: 600; line-height: 1.5; color: #6E737C; padding-top: 44px; }
+.journey .curve { grid-column: 2 / 7; }
+
+/* ── 아이디어 (당근색 바탕) ── */
+.idea { background: #FF6600; }
+.idea .kicker { color: #1A1C20; }
+.idea h1 { font-size: 128px; margin-top: 22px; }
+.idea .lead { font-size: 40px; font-weight: 500; line-height: 1.45; width: 1500px; margin-top: 30px; }
+.idea .steps { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 150px; }
+.idea .when { border-top: 4px solid #1A1C20; padding-top: 20px; }
+.idea .when .label { color: #1A1C20; }
+.idea .when .what { font-size: 34px; font-weight: 700; line-height: 1.45; margin-top: 10px; }
+.idea .foot .mark { color: #1A1C20; }
+
+/* ── 여섯 가지와 신호등 ── */
+.how .bars { width: 860px; }
+.how .group { margin-top: 26px; }
+.bar { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; height: 54px; }
+.bar .name { font-size: 30px; font-weight: 600; line-height: 1.3; }
+.bar .track { height: 14px; border-radius: 7px; background: #E2DDD2; }
+.bar .fill { height: 14px; border-radius: 7px; }
+.bar .score { font-size: 30px; font-weight: 700; line-height: 1.3; text-align: right; }
+.c-red { color: #D9342A; }
+.c-amber { color: #A86400; }
+.c-green { color: #0B8554; }
+.bg-red { background: #D9342A; }
+.bg-amber { background: #E39A1F; }
+.bg-green { background: #0B8554; }
+.how .note { margin-top: 30px; }
+.how .signals { width: 708px; }
+.signal { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 26px 0; border-top: 2px solid #D6D1C6; }
+.signal h3 { font-size: 44px; }
+.signal .when { font-size: 28px; font-weight: 600; line-height: 1.4; margin-top: 4px; }
+.signal .means { font-size: 26px; line-height: 1.45; color: #4F5663; }
+.lamp { display: flex; gap: 10px; align-items: center; justify-content: center; width: 164px; height: 64px; border-radius: 32px; background: #14161A; }
+.lamp x-shape { width: 36px; height: 36px; }
+.off { background: #3A3E46; }
+
+/* ── 화면 흐름 ── */
+.flow .screens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; margin-top: 30px; }
+.flow .phone { width: 220px; height: 476px; }
+.flow .cap { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 16px; }
+.flow .capsub { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+
+/* ── 디테일 ── */
+.detail .points { width: 640px; }
+.point { padding: 18px 0 20px; border-top: 2px solid #D6D1C6; }
+.point h3 { font-size: 36px; }
+.point .desc { font-size: 26px; line-height: 1.5; color: #4F5663; margin-top: 6px; }
+.detail .shots { display: flex; gap: 32px; }
+.detail .phone { width: 270px; height: 584px; }
+
+/* ── 기대 효과 ── */
+.outcome .change { width: 720px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.pair .head { font-size: 24px; font-weight: 600; line-height: 1.3; color: #6E737C; padding-bottom: 12px; }
+.pair .before { font-size: 30px; line-height: 1.4; color: #6E737C; padding: 16px 0; border-top: 2px solid #D6D1C6; }
+.pair .after { font-size: 30px; font-weight: 700; line-height: 1.4; padding: 16px 0; border-top: 3px solid #FF6600; }
+.outcome .seller { margin-top: 36px; }
+.outcome .seller .say { font-size: 28px; line-height: 1.5; margin-top: 6px; }
+.outcome .measure { width: 848px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 12px; }
+.kpi { padding: 16px 0 18px; border-top: 2px solid #D6D1C6; }
+.kpi h3 { font-size: 30px; }
+.kpi .desc { font-size: 24px; line-height: 1.45; color: #4F5663; margin-top: 4px; }
+.outcome .todo { margin-top: 28px; padding-top: 20px; border-top: 3px solid #1A1C20; }
+.outcome .todo .say { font-size: 26px; line-height: 1.5; margin-top: 6px; }
+
+/* ── 마무리 (어두운 바탕) ── */
+.close { background: #14161A; color: #F7F4EE; padding: 128px; }
+.close h1 { margin-top: 180px; }
+.close .name { font-size: 44px; font-weight: 700; line-height: 1.3; color: #FF6600; margin-top: 48px; }
+.close .who { position: absolute; left: 128px; bottom: 112px; width: 900px; }
+.close .who .thanks { font-size: 32px; font-weight: 600; line-height: 1.4; }
+.close .who .small { color: #A9ADB5; }
+.close .biglamp { position: absolute; left: 1290px; top: 452px; display: flex; gap: 28px; align-items: center; justify-content: center; width: 500px; height: 176px; border-radius: 88px; background: #25282E; }
+.close .biglamp x-shape { width: 112px; height: 112px; }
+.close .on { background: #12B76A; }
+</style><div class="wrap"><section id="outcome" class="outcome" data-transition="fade">
+<p class="kicker">09 기대 효과</p>
+<h2>눈치 보던 거래를, 근거 있는 거래로</h2>
+<div class="cols body">
+<div class="change">
+<div class="pair">
+<p class="head">지금</p>
+<p class="head">안심 스캐너 이후</p>
+<p class="before">현장에서 하자를 봅니다</p>
+<p class="after">만나기 전에 스캔합니다</p>
+<p class="before">눈치 보며 삽니다</p>
+<p class="after">묻고, 깎고, 거절합니다</p>
+<p class="before">수리비로 손해를 봅니다</p>
+<p class="after">근거를 갖고 거래합니다</p>
+</div>
+<div class="seller">
+<p class="label">판매자도 달라집니다</p>
+<p class="say">숨겨도 신호등이 먼저 알려 주니, 처음부터 상태를 솔직하게 올리게 됩니다.</p>
+</div>
+</div>
+<div class="measure">
+<p class="label">확인할 지표</p>
+<div class="kpis">
+<div class="kpi"><h3>안심 스캔 사용률</h3><p class="desc">매물 상세에 들어온 사람 중 스캔을 실행한 비율</p></div>
+<div class="kpi"><h3>스캔 후 대화 전환</h3><p class="desc">스캔 결과를 근거로 문의하거나 값을 제안한 채팅 비율</p></div>
+<div class="kpi"><h3>현장 취소·분쟁 감소</h3><p class="desc">직거래 뒤 하자 관련 분쟁과 신고 건수</p></div>
+<div class="kpi"><h3>설명과 AI 판단의 일치율</h3><p class="desc">판매자 설명과 AI 판단이 일치한 매물 비율</p></div>
+</div>
+<div class="todo">
+<p class="label">남은 과제</p>
+<p class="say">사진만으로 상태를 얼마나 정확히 읽는지 실제 거래 사진으로 검증해야 합니다. 그때까지 결과 화면에는 ‘AI 추정’이라고 밝혀 과신을 막습니다.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="mark">당근 안심 스캐너 · 6조</p><p class="mark">10 / 11</p></div>
+<aside>기대하는 변화는 눈치 보던 거래가 근거 있는 거래로 바뀌는 것입니다. 구매자는 만나기 전에 묻고, 깎고, 거절할 수 있습니다. 판매자는 숨겨도 드러나니 처음부터 솔직하게 올리게 됩니다. 성과는 스캔 사용률, 스캔 후 대화로 이어진 비율, 분쟁 감소, 그리고 설명과 AI 판단의 일치율로 보겠습니다. 남은 과제는 AI 정확도 검증입니다. 그때까지는 결과에 ‘AI 추정’이라고 밝혀 과신을 막겠습니다.</aside>
+</section>
+</div>
+<div class="wrap"><section id="close" class="close">
+<div class="biglamp"><x-shape kind="ellipse" class="off"></x-shape><x-shape kind="ellipse" class="off"></x-shape><x-shape kind="ellipse" class="on"></x-shape></div>
+<h1>만나기 전에,<br>먼저 스캔하세요.</h1>
+<p class="name">당근 안심 스캐너</p>
+<div class="who">
+<p class="thanks">감사합니다</p>
+<p class="small">6조 안가은 · 이동혁</p>
+</div>
+<aside>만나기 전에, 먼저 스캔하세요. 당근 안심 스캐너였습니다. 감사합니다.</aside>
+</section>
+</div>
