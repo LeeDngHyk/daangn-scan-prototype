@@ -22,10 +22,29 @@ const MAX_IMAGE_BYTES = 4.5 * 1024 * 1024; // 한 장
 const MAX_BODY_BYTES = 40 * 1024 * 1024;
 const MEDIA_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-// 공개 주소로 열어 둘 수 있으니, 스캔 횟수를 느슨하게 제한한다 (10분에 20번)
+// 공개 주소로 열어 둘 수 있으니, 스캔 횟수를 제한한다.
+// - 10분에 30번까지 (SCAN_WINDOW_MAX 로 바꿀 수 있다)
+// - AI를 실제로 부르는 스캔은 하루 80번까지 (SCAN_DAILY_MAX). 저장해 둔 결과를 돌려주는 것은 세지 않는다.
+//   QR로 누구나 들어올 수 있는 체험판에서 AI 사용료가 끝없이 나가지 않게 하는 장치다. 서버를 다시 켜면 0부터 다시 센다.
 const WINDOW_MS = 10 * 60 * 1000;
-const WINDOW_MAX = 20;
+const WINDOW_MAX = Number(process.env.SCAN_WINDOW_MAX || 30);
+const DAILY_MAX = Number(process.env.SCAN_DAILY_MAX || 80);
 let recent = [];
+let today = { date: '', count: 0 };
+
+function countAiCall() {
+  const date = new Date().toISOString().slice(0, 10);
+  if (today.date !== date) today = { date, count: 0 };
+  if (today.count >= DAILY_MAX) throw new ScanError(429, '오늘 준비한 체험 횟수가 다 찼어요. 첫 화면의 샘플 매물로 체험해 주세요.');
+  today.count += 1;
+}
+
+// 터널이나 프록시를 거쳐 바깥에서 들어온 요청인지. (이 PC에서 직접 부른 요청만 false)
+function fromOutside(req) {
+  const addr = req.socket.remoteAddress || '';
+  const local = addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
+  return !local || Boolean(req.headers['x-forwarded-for'] || req.headers['cf-connecting-ip']);
+}
 
 function sendJson(res, status, body) {
   res.writeHead(status, {
@@ -169,6 +188,11 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === '/api/saved') {
     // 발표자료용: 저장해 둔 스캔 결과를 웹 화면으로 다시 보여 줄 때 쓴다 (결과뿐이고 사진은 없다)
+    // 다른 사람이 스캔한 결과가 보이면 안 되므로, 바깥에서 들어온 요청에는 주지 않는다.
+    if (fromOutside(req)) {
+      sendJson(res, 404, { error: '없는 주소예요.' });
+      return;
+    }
     const list = Object.values(cache)
       .sort((a, b) => b.at - a.at)
       .map((v) => v.result);
@@ -188,6 +212,15 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/scan' && req.method === 'POST') {
+    // 새로 스캔할 때는 답을 먼저 열어 두고 10초마다 빈칸을 보낸다. 터널(Cloudflare)은 100초 동안 아무것도 오지 않으면
+    // 연결을 끊는데, 사진이 많으면 스캔이 그보다 길어질 수 있어서다. 빈칸 뒤에 결과(JSON)가 오므로 앱은 그대로 읽는다.
+    // 이때는 상태 코드를 바꿀 수 없으니, 실패는 { error } 로 알린다 (앱은 error 가 있으면 실패로 본다).
+    let beat = null;
+    const finish = (status, body) => {
+      if (beat) clearInterval(beat);
+      if (res.headersSent) res.end(JSON.stringify(body));
+      else sendJson(res, status, body);
+    };
     try {
       const now = Date.now();
       recent = recent.filter((t) => now - t < WINDOW_MS);
@@ -196,6 +229,17 @@ const server = http.createServer(async (req, res) => {
       const { images, mode, note, fresh } = parseRequest(await readBody(req));
       const key = cacheKey(images, mode, note);
       const hit = !fresh && !MOCK ? cache[key] : null;
+      if (!hit && !MOCK) countAiCall();
+      if (!hit) {
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'no-store',
+          'X-Accel-Buffering': 'no',
+        });
+        res.write(' ');
+        beat = setInterval(() => res.write(' '), 10000);
+      }
       const result = hit ? { ...hit.result, cached: true } : await scan(images, mode, note);
       if (!hit && mode === 'seller' && result.status === 'graded') {
         // 판매자: 점검 기록을 남기고 코드를 내준다
@@ -216,12 +260,12 @@ const server = http.createServer(async (req, res) => {
             }
           : null;
       }
-      sendJson(res, 200, result);
+      finish(200, result);
     } catch (e) {
-      if (e instanceof ScanError) sendJson(res, e.status, { error: e.message });
+      if (e instanceof ScanError) finish(e.status, { error: e.message });
       else {
         console.error(e);
-        sendJson(res, 500, { error: '서버에서 문제가 생겼어요. 다시 해 주세요.' });
+        finish(500, { error: '서버에서 문제가 생겼어요. 다시 해 주세요.' });
       }
     }
     return;

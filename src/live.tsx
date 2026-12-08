@@ -2,13 +2,14 @@
 //  - 팔 때: 올리기 전에 내 물건 사진을 점검받고, 판매글에 붙일 근거를 받는다.
 //  - 살 때의 스캔은 browse.native.tsx(당근 둘러보며 스캔)에서 시작한다.
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { C, T, useAppWidth } from './theme';
 import { Icon, ScanOverlay, Spinner } from './ui';
-import { Mode, Shot, liveStore, requestScan, toShot } from './api';
+import { Mode, Shot, liveStore, requestScan, scanAvailable, toShot } from './api';
+import { track } from './track';
 import type { RootStack } from './screens';
 
 type P<K extends keyof RootStack> = NativeStackScreenProps<RootStack, K>;
@@ -77,6 +78,15 @@ export function LiveScreen({ navigation }: P<'Live'>) {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const alive = useRef(true);
   const copy = COPY[mode];
+  // 웹 체험판은 AI 서버가 꺼져 있을 수 있다. 들어올 때 한 번 확인해서, 꺼져 있으면 미리 알려 준다.
+  const [online, setOnline] = useState<boolean | null>(Platform.OS === 'web' ? null : true);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    scanAvailable().then((ok) => {
+      if (alive.current) setOnline(ok);
+      if (!ok) track('live_offline');
+    });
+  }, []);
 
   useEffect(
     () => () => {
@@ -117,13 +127,16 @@ export function LiveScreen({ navigation }: P<'Live'>) {
     liveStore.note = { price, desc };
     // 응답이 올 때까지 92%까지만 천천히 채운다. 실제 진행률이 아니라 기다리는 동안의 표시다.
     timer.current = setInterval(() => setProgress((p) => (p < 92 ? p + 1 : p)), 450);
+    track('live_scan_start', { photos: shots.length });
     try {
       const result = await requestScan(shots, mode, mode === 'seller' ? { price, desc } : { price: '', desc: '' });
+      track('live_scan_done', { status: result.status });
       if (!alive.current) return;
       liveStore.result = result;
       setProgress(100);
       navigation.navigate('LiveResult');
     } catch (e) {
+      track('live_scan_fail');
       if (alive.current) setError(e instanceof Error ? e.message : '스캔하지 못했어요.');
     } finally {
       if (timer.current) clearInterval(timer.current);
@@ -286,6 +299,15 @@ export function LiveScreen({ navigation }: P<'Live'>) {
           </View>
         )}
 
+        {online === false && (
+          <View style={{ backgroundColor: C.yellowSoft, borderRadius: 10, padding: 12, flexDirection: 'row', gap: 8 }}>
+            <Icon name="alert" size={16} color={C.yellowText} stroke={2.2} />
+            <T size={13} color={C.yellowText} style={{ flex: 1 }}>
+              지금은 직접 스캔을 쓸 수 없어요. AI 서버가 꺼져 있어요. 첫 화면의 샘플 매물로 체험해 주세요.
+            </T>
+          </View>
+        )}
+
         {error !== '' && (
           <View style={{ backgroundColor: C.redSoft, borderRadius: 10, padding: 12, flexDirection: 'row', gap: 8 }}>
             <Icon name="alert" size={16} color={C.red} stroke={2.2} />
@@ -304,11 +326,11 @@ export function LiveScreen({ navigation }: P<'Live'>) {
       <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 12) + 4, borderTopWidth: 1, borderTopColor: C.line }}>
         <Pressable
           onPress={scan}
-          disabled={shots.length === 0}
+          disabled={shots.length === 0 || online === false}
           style={{
             height: 52,
             borderRadius: 12,
-            backgroundColor: shots.length === 0 ? C.line2 : C.carrot,
+            backgroundColor: shots.length === 0 || online === false ? C.line2 : C.carrot,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',

@@ -1,10 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { C, SIGNAL, Signal, T, useAppWidth } from './theme';
 import { AIRPODS_DEFECTS, ArtKind, ProductArt } from './art';
+import { showSample } from './sample';
+import { track } from './track';
+
+const WEB = Platform.OS === 'web';
 
 /** 사진 한 변을 100으로 본 하자 위치를 실제 크기로 바꾼다 */
 const defectRect = (b: readonly [number, number, number, number], size: number) => ({
@@ -123,8 +127,16 @@ export function HomeScreen({ navigation }: P<'Home'>) {
   const tabBottom = Math.max(insets.bottom, 12);
   const open = () => {
     reset();
+    track('sample_open');
     navigation.navigate('Detail');
   };
+  // 웹 체험판에서는 당근 화면을 앱 안에 띄울 수 없어서, 아래 샘플 매물과 내 물건 직접 스캔만 둔다.
+  const rows: { to: 'Browse' | 'Live'; title: string; sub: string }[] = WEB
+    ? [{ to: 'Live', title: '내 물건 사진으로 직접 스캔하기', sub: '사진을 올리면 AI가 상태 등급과 적당한 가격을 알려줘요 (1분쯤 걸려요)' }]
+    : [
+        { to: 'Browse', title: '당근 둘러보며 스캔하기', sub: '평소처럼 매물을 찾아보다가, 보고 있는 매물을 바로 스캔해요' },
+        { to: 'Live', title: '팔기 전에 내 물건 점검하기', sub: '점검 결과를 판매글에 붙여 근거로 보여줄 수 있어요' },
+      ];
 
   return (
     <View style={{ flex: 1, backgroundColor: C.white, paddingTop: insets.top }}>
@@ -179,15 +191,18 @@ export function HomeScreen({ navigation }: P<'Home'>) {
 
         {/* 실제 매물로 가는 길: 살 때는 당근을 둘러보며, 팔 때는 올리기 전에 */}
         <View style={{ paddingTop: 4, paddingBottom: 8, paddingHorizontal: 16, gap: 8 }}>
-          {(
-            [
-              { to: 'Browse', title: '당근 둘러보며 스캔하기', sub: '평소처럼 매물을 찾아보다가, 보고 있는 매물을 바로 스캔해요' },
-              { to: 'Live', title: '팔기 전에 내 물건 점검하기', sub: '점검 결과를 판매글에 붙여 근거로 보여줄 수 있어요' },
-            ] as const
-          ).map((row) => (
+          {WEB && (
+            <T size={13} w="b" color={C.sub}>
+              {'체험 ① 아래 에어팟 매물을 눌러 "AI 안심 스캔"을 해 보세요 · 체험 ② 내 물건을 직접 스캔해 보세요'}
+            </T>
+          )}
+          {rows.map((row) => (
             <Pressable
               key={row.to}
-              onPress={() => navigation.navigate(row.to)}
+              onPress={() => {
+                if (row.to === 'Live') track('live_open');
+                navigation.navigate(row.to);
+              }}
               style={{
                 borderWidth: 1.5,
                 borderColor: C.carrot,
@@ -212,11 +227,22 @@ export function HomeScreen({ navigation }: P<'Home'>) {
           ))}
         </View>
 
-        {ITEMS.map((it) => (
+        {ITEMS.map((it, i) => {
+          // 웹 체험판에서 실제 AI 결과가 준비된 매물은 첫 번째(에어팟)뿐이다. 나머지는 눌리지 않는 흐린 예시로 둔다.
+          const usable = !WEB || i === 0;
+          return (
           <Pressable
             key={it.title}
+            disabled={!usable}
             onPress={open}
-            style={{ flexDirection: 'row', gap: 16, padding: 16, borderBottomWidth: 1, borderBottomColor: C.line }}
+            style={{
+              flexDirection: 'row',
+              gap: 16,
+              padding: 16,
+              borderBottomWidth: 1,
+              borderBottomColor: C.line,
+              opacity: usable ? 1 : 0.4,
+            }}
           >
             <ProductArt kind={it.art} size={110} radius={8} />
             <View style={{ flex: 1, height: 110, gap: 2 }}>
@@ -231,7 +257,13 @@ export function HomeScreen({ navigation }: P<'Home'>) {
               </T>
               <View style={{ flex: 1 }} />
               <View style={{ height: 28, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                {it.signal ? <SignalChip signal={it.signal} /> : <AiScanButton onPress={open} />}
+                {WEB ? (
+                  usable && <AiScanButton onPress={open} />
+                ) : it.signal ? (
+                  <SignalChip signal={it.signal} />
+                ) : (
+                  <AiScanButton onPress={open} />
+                )}
                 <View style={{ flex: 1 }} />
                 <Icon name="chat" size={14} color={C.mute} stroke={2} />
                 <T size={12} color={C.mute}>
@@ -245,7 +277,14 @@ export function HomeScreen({ navigation }: P<'Home'>) {
               </View>
             </View>
           </Pressable>
-        ))}
+          );
+        })}
+        {WEB && (
+          <T size={12} color={C.mute} style={{ padding: 16 }}>
+            대학 수업 과제로 만든 체험용 화면이에요. 실제 당근 서비스가 아니고, 매물은 모두 예시예요. 방문 경로와 버튼 사용 횟수를 이름 없이
+            모아요.
+          </T>
+        )}
       </ScrollView>
 
       {/* 글쓰기 버튼 */}
@@ -368,10 +407,17 @@ export function DetailScreen({ navigation }: P<'Detail'>) {
   const { status, progress, start } = useScan();
   const scanning = status === 'scanning';
 
+  // 샘플 매물의 결과: 미리 받아 둔 실제 AI 결과를 새 결과 화면으로 보여 준다 (sample.ts)
+  const openResult = () => {
+    showSample();
+    navigation.navigate('LiveResult');
+  };
   const onPhoto = () => {
-    if (status === 'idle') start();
-    else if (status === 'scanning') navigation.navigate('Scan');
-    else navigation.navigate('Result');
+    if (status === 'idle') {
+      track('sample_scan_start');
+      start();
+    } else if (status === 'scanning') navigation.navigate('Scan');
+    else openResult();
   };
 
   return (
@@ -577,7 +623,7 @@ export function DetailScreen({ navigation }: P<'Detail'>) {
         {status === 'done' && (
           <View style={{ paddingTop: 16, paddingHorizontal: 16 }}>
             <Pressable
-              onPress={() => navigation.navigate('Result')}
+              onPress={openResult}
               style={{
                 backgroundColor: SIGNAL.red.soft,
                 borderRadius: 12,
@@ -718,7 +764,10 @@ export function ScanScreen({ navigation }: P<'Scan'>) {
   const cur = stepIndex(progress);
 
   useEffect(() => {
-    if (status === 'done') navigation.replace('Result');
+    if (status === 'done') {
+      showSample();
+      navigation.replace('LiveResult');
+    }
   }, [status, navigation]);
 
   return (

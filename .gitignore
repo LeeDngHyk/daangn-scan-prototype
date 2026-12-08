@@ -49,3 +49,6 @@ yarn-error.*
 
 # 발표자료를 내보낼 때 생긴 브라우저 프로필 (올리지 않는다)
 deck-src/out/.edge/
+
+# GitHub Pages 에 올리는 공개용 웹 화면 (따로 만든 공개 저장소로 올린다)
+.pages/

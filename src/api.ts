@@ -1,6 +1,7 @@
 import { NativeModules, Platform } from 'react-native';
 import type { Signal } from './theme';
 import type { Severity } from './ui';
+import { config, loadConfig } from './track';
 
 /** 서버(server/index.mjs)가 돌려주는 스캔 결과 */
 export type Mode = 'buyer' | 'seller';
@@ -99,8 +100,9 @@ export const liveStore: { mode: Mode; shots: Shot[]; note: Note; result: ScanRes
 
 // 웹: 같은 주소로 보낸다 (개발 서버는 metro.config.js가, 배포본은 server/index.mjs가 /api를 받는다).
 // 앱: 앱을 내려받은 개발 서버 주소로 보낸다. 따로 빌드한 앱이면 EXPO_PUBLIC_API_BASE를 쓴다.
+// 웹(따로 올린 체험판): config.json 의 api 주소로 보낸다. 없으면 같은 주소로 보낸다. (track.ts)
 function apiBase(): string {
-  if (Platform.OS === 'web') return '';
+  if (Platform.OS === 'web') return config.api ?? '';
   if (process.env.EXPO_PUBLIC_API_BASE) return process.env.EXPO_PUBLIC_API_BASE;
   const source = NativeModules.SourceCode;
   const scriptURL: string | undefined = source?.scriptURL ?? source?.getConstants?.().scriptURL;
@@ -124,11 +126,27 @@ export async function fetchShot(url: string): Promise<Shot> {
   return { uri: url, mediaType, data: dataUrl.slice(dataUrl.indexOf(',') + 1) };
 }
 
+/** AI 서버가 지금 켜져 있는가. (웹 체험판은 서버가 꺼져 있을 수 있어, 직접 스캔 화면에서 먼저 확인한다) */
+export async function scanAvailable(): Promise<boolean> {
+  await loadConfig();
+  try {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 5000);
+    const res = await fetch(`${apiBase()}/api/health`, { signal: stop.signal });
+    clearTimeout(timer);
+    const json = await res.json();
+    return res.ok && json?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * 서버는 같은 매물(같은 사진·제목·가격·설명)의 결과를 저장해 두었다가 그대로 돌려준다.
  * fresh가 true면 저장된 결과를 쓰지 않고 새로 살펴본다.
  */
 export async function requestScan(shots: Shot[], mode: Mode, note: Note, fresh = false): Promise<ScanResult> {
+  await loadConfig();
   let res: Response;
   try {
     res = await fetch(`${apiBase()}/api/scan`, {
@@ -140,7 +158,8 @@ export async function requestScan(shots: Shot[], mode: Mode, note: Note, fresh =
     throw new Error('스캔 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.');
   }
   const json = await res.json().catch(() => null);
-  if (!res.ok || !json) throw new Error(json?.error ?? '스캔 서버가 답하지 않았어요.');
+  // 서버는 긴 스캔 동안 연결이 끊기지 않게 답을 먼저 열어 두므로, 실패가 상태 코드 대신 { error } 로 올 수 있다
+  if (!res.ok || !json || json.error) throw new Error(json?.error ?? '스캔 서버가 답하지 않았어요.');
   return json as ScanResult;
 }
 

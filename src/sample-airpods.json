@@ -1,0 +1,447 @@
+{
+  "mode": "buyer",
+  "status": "graded",
+  "held": [],
+  "signal": "red",
+  "conditionScore": 58,
+  "total": 25,
+  "judged": 19,
+  "price": {
+    "verdict": "많이 높아요",
+    "step": 4,
+    "basis": "화면의 비슷한 매물",
+    "fairLow": 60000,
+    "fairHigh": 70000,
+    "line": "같은 모델 4개가 7~8.5만 원, 하자 감안해 아래쪽이에요",
+    "asking": 89000
+  },
+  "reasons": [
+    {
+      "key": "condition",
+      "name": "보이는 상태",
+      "label": "심함",
+      "good": false,
+      "reason": "사진에서 하자 3건을 찾았어요"
+    },
+    {
+      "key": "similarStatus",
+      "name": "비슷한 물품의 거래 상태",
+      "label": "더 싼 것도 안 팔림",
+      "good": false,
+      "reason": "더 싼 7만·8.5만 원이 판매중이에요"
+    },
+    {
+      "key": "textPhotoMatch",
+      "name": "글과 사진의 일치",
+      "label": "정반대",
+      "good": false,
+      "reason": "기스 거의 없다는데 긁힘 보여요"
+    }
+  ],
+  "groups": [
+    {
+      "name": "가격",
+      "score": 0,
+      "params": [
+        {
+          "key": "priceVsMarket",
+          "group": "가격",
+          "name": "판매가와 시세",
+          "weight": 10,
+          "step": 4,
+          "label": "크게 넘음",
+          "value": -1,
+          "effect": -10,
+          "reason": "거래완료 7.5~8만 원보다 높아요"
+        },
+        {
+          "key": "priceOffer",
+          "group": "가격",
+          "name": "가격 제안",
+          "weight": 3,
+          "step": 3,
+          "label": "안 받음(시세보다 비쌈)",
+          "value": -1,
+          "effect": -3,
+          "reason": "제안 불가인데 시세보다 비싸요"
+        }
+      ]
+    },
+    {
+      "name": "판매글",
+      "score": 24,
+      "params": [
+        {
+          "key": "textPhotoMatch",
+          "group": "판매글",
+          "name": "글과 사진의 일치",
+          "weight": 8,
+          "step": 5,
+          "label": "정반대",
+          "value": -1,
+          "effect": -8,
+          "reason": "기스 거의 없다는데 긁힘 보여요"
+        },
+        {
+          "key": "defectDisclosure",
+          "group": "판매글",
+          "name": "하자 공개",
+          "weight": 7,
+          "step": 4,
+          "label": "\"없다\"고 했는데 발견",
+          "value": -1,
+          "effect": -7,
+          "reason": "'기스 거의 없음'인데 긁힘 있어요"
+        },
+        {
+          "key": "components",
+          "group": "판매글",
+          "name": "구성품",
+          "weight": 7,
+          "step": 3,
+          "label": "일부 빠짐",
+          "value": -0.33333333333333326,
+          "effect": -2.3,
+          "reason": "박스 없고 케이블 언급이 없어요"
+        },
+        {
+          "key": "specificity",
+          "group": "판매글",
+          "name": "구체성",
+          "weight": 5,
+          "step": 3,
+          "label": "일부만",
+          "value": -0.33333333333333326,
+          "effect": -1.7,
+          "reason": "'작년에 사서'만 있고 숫자 없어요"
+        },
+        {
+          "key": "modelName",
+          "group": "판매글",
+          "name": "모델명",
+          "weight": 5,
+          "step": 2,
+          "label": "모델만",
+          "value": 0.33333333333333337,
+          "effect": 1.7,
+          "reason": "라이트닝/C타입 구분이 없어요"
+        },
+        {
+          "key": "tradeTerms",
+          "group": "판매글",
+          "name": "거래 조건",
+          "weight": 3,
+          "step": 2,
+          "label": "일부만",
+          "value": 0.33333333333333337,
+          "effect": 1,
+          "reason": "직거래 장소만 있고 시간 없어요"
+        },
+        {
+          "key": "sellReason",
+          "group": "판매글",
+          "name": "판매 이유",
+          "weight": 2,
+          "step": 3,
+          "label": "없음",
+          "value": -1,
+          "effect": -2,
+          "reason": "판매 이유가 없어요"
+        },
+        {
+          "key": "tone",
+          "group": "판매글",
+          "name": "말투",
+          "weight": 2,
+          "step": 4,
+          "label": "여러 개·공격적",
+          "value": -1,
+          "effect": -2,
+          "reason": "'네고 X, 찔러보기 X' 두 개예요"
+        }
+      ]
+    },
+    {
+      "name": "사진",
+      "score": 26,
+      "params": [
+        {
+          "key": "condition",
+          "group": "사진",
+          "name": "보이는 상태",
+          "weight": 9,
+          "step": 4,
+          "label": "심함",
+          "value": -1,
+          "effect": -9,
+          "reason": "사진에서 하자 3건을 찾았어요"
+        },
+        {
+          "key": "ownPhotos",
+          "group": "사진",
+          "name": "직접 촬영",
+          "weight": 7,
+          "step": 2,
+          "label": "일부 직접",
+          "value": 0,
+          "effect": 0,
+          "reason": "나무 책상 배경에서 찍었어요"
+        },
+        {
+          "key": "angles",
+          "group": "사진",
+          "name": "장수·각도",
+          "weight": 5,
+          "step": 3,
+          "label": "한 면",
+          "value": -1,
+          "effect": -5,
+          "reason": "케이스 앞면 한 장만 보여요"
+        },
+        {
+          "key": "closeups",
+          "group": "사진",
+          "name": "세부 촬영",
+          "weight": 5,
+          "step": 3,
+          "label": "없음",
+          "value": -0.33333333333333326,
+          "effect": -1.7,
+          "reason": "단자·이어폰·바닥 클로즈업 없어요"
+        },
+        {
+          "key": "photoQuality",
+          "group": "사진",
+          "name": "화질",
+          "weight": 4,
+          "step": 2,
+          "label": "일부 흐림",
+          "value": 0.33333333333333337,
+          "effect": 1.3,
+          "reason": "안내 문구가 케이스 일부를 가려요"
+        }
+      ]
+    },
+    {
+      "name": "판매자",
+      "score": 50,
+      "params": [
+        {
+          "key": "otherItems",
+          "group": "판매자",
+          "name": "다른 판매 물품",
+          "weight": 10,
+          "step": 0,
+          "label": "확인할 신호 없음",
+          "value": 0,
+          "effect": 0,
+          "reason": ""
+        },
+        {
+          "key": "reviews",
+          "group": "판매자",
+          "name": "거래 후기",
+          "weight": 9,
+          "step": 0,
+          "label": "확인할 신호 없음",
+          "value": 0,
+          "effect": 0,
+          "reason": ""
+        },
+        {
+          "key": "mannerTemp",
+          "group": "판매자",
+          "name": "매너온도",
+          "weight": 8,
+          "step": 2,
+          "label": "36.5°C",
+          "value": 0,
+          "effect": 0,
+          "reason": "화면마다 36.5·37.8°C로 달라요"
+        },
+        {
+          "key": "retradeResponse",
+          "group": "판매자",
+          "name": "재거래희망률·응답률",
+          "weight": 8,
+          "step": 0,
+          "label": "확인할 신호 없음",
+          "value": 0,
+          "effect": 0,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "시장 반응",
+      "score": 0,
+      "params": [
+        {
+          "key": "similarStatus",
+          "group": "시장 반응",
+          "name": "비슷한 물품의 거래 상태",
+          "weight": 9,
+          "step": 3,
+          "label": "더 싼 것도 안 팔림",
+          "value": -1,
+          "effect": -9,
+          "reason": "더 싼 7만·8.5만 원이 판매중이에요"
+        },
+        {
+          "key": "viewChat",
+          "group": "시장 반응",
+          "name": "조회 대비 채팅",
+          "weight": 8,
+          "step": 3,
+          "label": "조회 많은데 채팅 거의 없음",
+          "value": -1,
+          "effect": -8,
+          "reason": "조회 412에 채팅 1이에요"
+        },
+        {
+          "key": "ageBump",
+          "group": "시장 반응",
+          "name": "올린 지 얼마·끌올",
+          "weight": 5,
+          "step": 4,
+          "label": "끌올 반복에 가격 그대로",
+          "value": -1,
+          "effect": -5,
+          "reason": "3주 전 글, 끌올 2회, 인하 없어요"
+        }
+      ]
+    }
+  ],
+  "similar": [
+    {
+      "title": "에어팟 프로 2세대 풀박스",
+      "price": "85,000원",
+      "status": "판매중",
+      "diff": -4000
+    },
+    {
+      "title": "에어팟 프로2 C타입 본체+케이스",
+      "price": "75,000원",
+      "status": "거래완료",
+      "diff": -14000
+    },
+    {
+      "title": "에어팟 프로 2세대 깨끗",
+      "price": "80,000원",
+      "status": "거래완료",
+      "diff": -9000
+    },
+    {
+      "title": "에어팟 프로 2 급처",
+      "price": "70,000원",
+      "status": "판매중",
+      "diff": -19000
+    }
+  ],
+  "claims": [
+    {
+      "claim": "A급입니다",
+      "check": "사진과 다름"
+    },
+    {
+      "claim": "생활기스 거의 없음",
+      "check": "사진과 다름"
+    },
+    {
+      "claim": "작년에 사서 몇 번 안 썼어요",
+      "check": "사진과 다름"
+    },
+    {
+      "claim": "케이스 포함",
+      "check": "사진과 맞음"
+    }
+  ],
+  "missing": [
+    "케이스를 열어 이어폰 양쪽이 보이는 사진",
+    "케이스 뒷면과 바닥면",
+    "충전 단자 가까이",
+    "자연광에서 찍은 케이스 앞면(변색 확인용)",
+    "이어버드 본체와 케이스 안쪽"
+  ],
+  "agreement": {
+    "runs": 2,
+    "consistent": true,
+    "spread": 5
+  },
+  "listing": {
+    "title": "에어팟 프로 2세대 케이스 포함",
+    "price": "89,000원"
+  },
+  "product": {
+    "name": "애플 에어팟 프로 2세대(단자 종류 미확인)",
+    "confidence": 55
+  },
+  "metrics": {
+    "discoloration": {
+      "checkable": true,
+      "score": 53,
+      "confidence": "낮음",
+      "desc": "아래쪽이 누렇지만 조명일 수도 있어요"
+    },
+    "damage": {
+      "checkable": true,
+      "score": 60,
+      "confidence": "보통",
+      "desc": "뚜껑 앞면에 X자 긁힘이 보여요"
+    },
+    "contamination": {
+      "checkable": true,
+      "score": 68,
+      "confidence": "낮음",
+      "desc": "이음새에 검은 자국이 보여요"
+    },
+    "usage": {
+      "checkable": true,
+      "score": 50,
+      "confidence": "낮음",
+      "desc": "긁힘·변색으로 보아 2~3년 사용감이에요"
+    }
+  },
+  "defects": [
+    {
+      "num": 1,
+      "name": "긁힘",
+      "desc": "케이스 뚜껑 앞면 위쪽 — X자 모양의 긴 긁힘이 여러 줄 보여요",
+      "level": "보통",
+      "certainty": "확실",
+      "photo": 1
+    },
+    {
+      "num": 2,
+      "name": "오염",
+      "desc": "뚜껑과 몸체 이음새 — 이음새를 따라 검은 때 같은 자국이 보여요",
+      "level": "보통",
+      "certainty": "추정",
+      "photo": 1
+    },
+    {
+      "num": 3,
+      "name": "변색",
+      "desc": "케이스 아래쪽 절반 — 누렇게 물든 것처럼 보이지만 나무 배경 반사일 수도 있어요",
+      "level": "보통",
+      "certainty": "추정",
+      "photo": 1
+    }
+  ],
+  "photos": [
+    {
+      "index": 1,
+      "kind": "매물 화면",
+      "shows": "매물 화면 캡처, 에어팟 케이스 앞면 정면. 안내 문구가 오른쪽 아래를 일부 가림",
+      "quality": "보통"
+    }
+  ],
+  "summary": "케이스 앞면에 긁힘·변색이 보이고, 가격은 같은 모델보다 높아요.",
+  "tips": [
+    "충전 단자가 라이트닝인지 C타입인지",
+    "케이스 앞면 긁힘·누런 부분 실물 확인",
+    "배터리 상태와 양쪽 소리 확인 가능한지"
+  ],
+  "evidence": "",
+  "mock": false
+}

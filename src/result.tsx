@@ -1,6 +1,6 @@
 // 스캔 결과 화면 (살 때·팔 때 함께 쓴다).
 // 첫 화면에는 결론(이 가격이 적당한가), 상태 등급, 이유만 둔다. 나머지 근거는 "자세히 보기"에 접어 둔다.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -9,6 +9,9 @@ import { GradeScale, Icon, SeverityTag, severityColor } from './ui';
 import { MetricKey, liveStore, scannedList } from './api';
 import { TopBar } from './live';
 import { demoParam } from './demo';
+import { ProductArt } from './art';
+import { SAMPLE_AIRPODS } from './sample';
+import { track } from './track';
 import type { RootStack } from './screens';
 
 const CONDITION_ROWS: { key: MetricKey; name: string }[] = [
@@ -75,6 +78,10 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
   const [showScore, setShowScore] = useState(demoParam('score') !== null); // 점수는 사용자가 보겠다고 할 때만 등급 옆에 함께 보여 준다
   const [copied, setCopied] = useState(false);
   const [, redraw] = useState(0);
+  useEffect(() => {
+    const first = liveStore.result;
+    if (first) track('result_view', { mode: first.mode, sample: first === SAMPLE_AIRPODS ? 1 : 0 });
+  }, []);
   const r = liveStore.result;
   const shots = liveStore.shots;
 
@@ -132,7 +139,11 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
 
         {/* 무엇을 봤는지 */}
         <View style={{ paddingTop: 16, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          {shots[0] && <Image source={{ uri: shots[0].uri }} style={{ width: 48, height: 48, borderRadius: 8 }} resizeMode="cover" />}
+          {shots[0] ? (
+            <Image source={{ uri: shots[0].uri }} style={{ width: 48, height: 48, borderRadius: 8 }} resizeMode="cover" />
+          ) : r === SAMPLE_AIRPODS ? (
+            <ProductArt kind="airpods" size={48} radius={8} />
+          ) : null}
           <View style={{ flex: 1, gap: 1 }}>
             <T size={15} w="b" numberOfLines={1}>
               {r.listing.title || r.product.name}
@@ -216,7 +227,14 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
           )}
 
           {r.signal && (
-            <Pressable onPress={() => setShowScore((v) => !v)} hitSlop={8} style={{ alignSelf: 'flex-start' }}>
+            <Pressable
+              onPress={() => {
+                if (!showScore) track('score_show');
+                setShowScore((v) => !v);
+              }}
+              hitSlop={8}
+              style={{ alignSelf: 'flex-start' }}
+            >
               <T size={13} w="b" color={C.sub} style={{ textDecorationLine: 'underline' }}>
                 {showScore ? '점수 숨기기' : '점수 보기'}
               </T>
@@ -551,7 +569,13 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
         <Divider />
 
         {/* 접어 둔 근거 */}
-        <Pressable onPress={() => setMore((v) => !v)} style={{ height: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable
+          onPress={() => {
+            if (!more) track('detail_open');
+            setMore((v) => !v);
+          }}
+          style={{ height: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center' }}
+        >
           <T size={15} w="b" style={{ flex: 1 }}>
             {more ? '근거 접기' : '판단 근거 자세히 보기'}
           </T>

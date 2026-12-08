@@ -10,11 +10,16 @@ import { LiveResultScreen } from './src/result';
 import { BrowseScreen } from './src/browse';
 import { ScanResult, liveStore, remember } from './src/api';
 import { demoParam } from './src/demo';
+import { loadConfig } from './src/track';
 
 const Stack = createNativeStackNavigator<RootStack>();
 
 export default function App() {
   // 발표자료용(웹에서만): 주소에 ?saved=0 이 있으면 서버에 저장된 실제 스캔 결과를 결과 화면으로 바로 띄운다. (src/demo.ts)
+  // 웹 체험판: 설정(config.json)을 읽고 사용 기록을 켠다. 휴대폰 앱에서는 아무 일도 하지 않는다. (src/track.ts)
+  useEffect(() => {
+    loadConfig();
+  }, []);
   const saved = demoParam('saved');
   const [ready, setReady] = useState(saved === null);
   useEffect(() => {
