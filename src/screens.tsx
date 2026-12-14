@@ -281,8 +281,7 @@ export function HomeScreen({ navigation }: P<'Home'>) {
         })}
         {WEB && (
           <T size={12} color={C.mute} style={{ padding: 16 }}>
-            대학 수업 과제로 만든 체험용 화면이에요. 실제 당근 서비스가 아니고, 매물은 모두 예시예요. 방문 경로와 버튼 사용 횟수를 이름 없이
-            모아요.
+            대학 수업 과제로 만든 체험용 화면이에요. 실제 당근 서비스가 아니고, 매물은 모두 예시예요.
           </T>
         )}
       </ScrollView>
