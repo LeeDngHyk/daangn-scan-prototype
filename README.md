@@ -44,7 +44,10 @@ https://leednghyk.github.io/ansim-scan-demo/
 | `src/result.tsx` | 스캔 결과 화면 (살 때와 팔 때 함께 사용) |
 | `src/api.ts` | 서버와 주고받는 자료의 모양과 요청 |
 | `src/track.ts`, `src/sample.ts` | 웹 체험판 설정과 예시 매물 결과 |
-| `server/index.mjs` | 스캔 서버. `/api/scan` 요청을 받고 호출 횟수를 제한 |
+| `server/app.mjs` | 스캔 서버의 본체. `/api/scan` 요청을 받고 호출 횟수를 제한 |
+| `server/index.mjs` | 스캔 서버를 내 PC에서 띄우는 파일 |
+| `server/api/`, `server/vercel.json` | 같은 서버를 클라우드(Vercel)에서 상시로 돌리기 위한 설정 |
+| `server/quota.mjs` | 하루 스캔 횟수 세기 |
 | `server/scan.mjs` | 스캔 본체. 사진과 글을 Claude에게 보여 주고 결과를 검증해 결론을 냄 |
 | `server/params.mjs` | 판매글을 평가하는 항목과 점수 계산 |
 | `server/records.mjs` | 판매자 점검 기록과 점검 코드 |
