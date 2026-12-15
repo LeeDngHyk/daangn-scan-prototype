@@ -2,25 +2,22 @@
 // - POST /api/scan : 사용자의 기기가 보낸 사진과 글을 살펴보고 결과를 돌려준다. (스캔 본체는 scan.mjs)
 // - 그 밖의 경로  : 웹 빌드(../dist)를 그대로 내려 준다.
 // 이 서버는 당근 사이트에 접속하지 않는다. 분석 대상은 사용자의 기기가 보낸 것뿐이고, 사진과 글은 저장하지 않는다.
-// 저장하는 것은 판매자 점검 기록의 요약(records.mjs)과, 다시 스캔하지 않으려고 둔 스캔 결과(scan-cache.json)뿐이다.
+// 저장하는 것은 판매자 점검 기록의 요약(records.mjs)과, 다시 스캔하지 않으려고 둔 스캔 결과(cache.mjs)뿐이다.
 //
 // 두 곳에서 쓴다.
 //  - 내 PC: index.mjs 가 이 handle 로 서버를 띄운다.
 //  - Vercel: api/ 폴더의 파일들이 이 handle 을 그대로 내보낸다. (클라우드에서 상시로 돌릴 때)
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import './env.mjs';
-import { ScanError, scan } from './scan.mjs';
+import { ScanError, combine, look, scan } from './scan.mjs';
 import { findRecord, saveRecord } from './records.mjs';
 import { countAiCall } from './quota.mjs';
+import { blindKey, cacheGet, cacheList, cachePut } from './cache.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MOCK = process.env.SCAN_MOCK === '1';
-// Vercel 에서는 코드가 있는 폴더에 쓸 수 없어서 임시 폴더를 쓴다 (서버가 쉬었다 깨면 비워진다).
-const DATA_DIR = process.env.VERCEL ? os.tmpdir() : here;
 const DIST = path.join(here, '..', 'dist');
 
 const MAX_IMAGES = 6;
@@ -110,37 +107,6 @@ function parseRequest(body) {
   return { images, mode, note, fresh: json.fresh === true };
 }
 
-/* ───────────── 스캔 결과 저장 ─────────────
- * 같은 매물(같은 사진·제목·가격·설명)을 다시 스캔하면 AI를 다시 부르지 않고 저장해 둔 결과를 돌려준다.
- * 저장하는 것은 결과뿐이고 사진은 저장하지 않는다(사진은 구분용 해시만 쓴다). 앱을 껐다 켜도 남는다.
- */
-const CACHE_FILE = path.join(DATA_DIR, 'scan-cache.json');
-const CACHE_MAX = 60;
-let cache = {};
-try {
-  cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
-} catch {
-  cache = {};
-}
-
-function cacheKey(images, mode, note) {
-  const h = crypto.createHash('sha256');
-  h.update(`${mode}\n${note.title}\n${note.price}\n${note.desc}\n`);
-  for (const img of images) h.update(img.data).update('\n');
-  return h.digest('hex');
-}
-
-function cachePut(key, result) {
-  cache[key] = { at: Date.now(), result };
-  const keys = Object.keys(cache).sort((a, b) => cache[b].at - cache[a].at);
-  for (const k of keys.slice(CACHE_MAX)) delete cache[k];
-  try {
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(cache));
-  } catch (e) {
-    console.error('스캔 결과를 저장하지 못했어요:', e.message);
-  }
-}
-
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -194,9 +160,9 @@ export async function handle(req, res) {
       sendJson(res, 404, { error: '없는 주소예요.' });
       return;
     }
-    const list = Object.values(cache)
-      .sort((a, b) => b.at - a.at)
-      .map((v) => v.result);
+    const list = cacheList()
+      .map((v) => v.result)
+      .filter(Boolean);
     try {
       list.push(JSON.parse(fs.readFileSync(path.join(here, 'last-test.json'), 'utf8')));
     } catch {
@@ -228,8 +194,9 @@ export async function handle(req, res) {
       if (recent.length >= WINDOW_MAX) throw new ScanError(429, '스캔을 너무 자주 했어요. 조금 뒤에 다시 해 주세요.');
       recent.push(now);
       const { images, mode, note, fresh } = parseRequest(await readBody(req));
-      const key = cacheKey(images, mode, note);
-      const hit = !fresh && !MOCK ? cache[key] : null;
+      // 같은 사진·같은 글을 살펴본 적이 있으면 AI를 다시 부르지 않는다. 매물 가격은 열쇠에 들어가지 않는다(cache.mjs).
+      const key = blindKey(images, mode, note);
+      const hit = !fresh && !MOCK ? await cacheGet(key) : null;
       if (!hit && !MOCK) await countAiCall();
       if (!hit) {
         res.writeHead(200, {
@@ -241,13 +208,25 @@ export async function handle(req, res) {
         res.write(' ');
         beat = setInterval(() => res.write(' '), 10000);
       }
-      const result = hit ? { ...hit.result, cached: true } : await scan(images, mode, note);
-      if (!hit && mode === 'seller' && result.status === 'graded') {
-        // 판매자: 점검 기록을 남기고 코드를 내준다
-        const rec = saveRecord(result);
-        result.record = { code: rec.code, at: rec.at };
+      // AI가 살펴본 답(runs)은 가격과 상관없고, 결론은 그 답과 지금 받은 가격으로 매번 새로 계산한다.
+      let result;
+      let runs = null;
+      let record = hit?.record ?? null;
+      if (MOCK) {
+        result = await scan(images, mode, note);
+      } else {
+        runs = hit ? hit.runs : await look(images, mode, note);
+        result = combine(runs, mode, note);
+        if (hit) result.cached = true;
       }
-      if (!hit && !MOCK) cachePut(key, result);
+      if (mode === 'seller' && result.status === 'graded' && !record) {
+        // 판매자: 점검 기록을 남기고 코드를 내준다 (같은 사진을 다시 스캔하면 처음 받은 코드를 그대로 쓴다)
+        const rec = saveRecord(result);
+        record = { code: rec.code, at: rec.at };
+      }
+      if (record) result.record = record;
+      if (hit) hit.result = result;
+      else if (!MOCK) await cachePut(key, { at: Date.now(), runs, record, result });
       if (mode === 'buyer') {
         // 구매자: 판매글 본문에 점검 코드가 있으면 그 기록을 찾아 함께 보여 준다
         const rec = findRecord(note.code);

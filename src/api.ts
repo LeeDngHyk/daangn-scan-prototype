@@ -24,11 +24,16 @@ export type ScanResult = {
   /** 모든 파라미터를 중요도로 합친 종합 점수 0~100 (50이 중간) */
   total: number | null;
   judged: number;
-  /** 맨 위 결론: 이 가격이 적당한가 */
+  /**
+   * 맨 위 결론: 이 가격이 적당한가.
+   * newPrice·fairLow·fairHigh 는 AI가 매물 가격을 모르는 채로 낸 값이고, verdict·step 은 서버가 그 값과 가격을 비교해 계산한다.
+   */
   price: {
     verdict: string | null;
     step: number;
     basis: '화면의 비슷한 매물' | 'AI가 아는 시세' | '판단 불가';
+    /** 새 제품 가격(원). 모델을 알아보지 못했으면 0. 예전에 저장한 결과에는 없다 */
+    newPrice?: number;
     fairLow: number;
     fairHigh: number;
     line: string;

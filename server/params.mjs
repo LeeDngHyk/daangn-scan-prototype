@@ -8,16 +8,21 @@
 export const PARAMS = [
   // ── 가격
   {
-    key: 'priceVsMarket', group: '가격', name: '판매가와 시세', weight: 10,
+    // 이 항목은 AI에게 묻지 않는다. AI는 매물 가격을 모르는 채로 적정가만 내고,
+    // 그 적정가와 매물 가격의 비교는 서버가 계산한다(scan.mjs의 priceStepOf). 적힌 가격에 판단이 끌려가지 않게 하려는 것이다.
+    key: 'priceVsMarket', group: '가격', name: '판매가와 시세', weight: 10, derived: true,
     steps: ['가격대보다 쌈', '가격대 안', '조금 넘음', '크게 넘음'],
     plus: '판매가가 같은 모델 매물 가격 목록의 아래쪽에 있음 · 같은 모델의 거래완료 가격보다 낮음',
     minus: '판매가가 같은 모델 매물 가격 목록의 위쪽에 있음 · 같은 모델의 거래완료 가격보다 높음 · 더 싼 같은 모델이 판매중으로 남아 있음',
   },
   {
+    // AI는 가격을 모르므로 "받음 / 안 받음"까지만 고른다(askSteps). 안 받는데 시세보다 비싼지는 서버가 가린다.
     key: 'priceOffer', group: '가격', name: '가격 제안', weight: 3,
     steps: ['받음', '안 받음(시세 안)', '안 받음(시세보다 비쌈)'],
+    askSteps: ['받음', '안 받음'],
     plus: '"가격 제안 가능" 표시 · 본문의 "네고 가능", "편하게 제안 주세요"',
     minus: '"가격 제안 불가" 표시 · 본문의 "네고 X", "정가" · 그런데 시세보다 비쌈',
+    askMinus: '"가격 제안 불가" 표시 · 본문의 "네고 X", "정가"',
   },
   // ── 판매자가 쓴 글
   {
@@ -214,6 +219,6 @@ export function score(picked) {
 export function paramGuide() {
   return ASKED.map(
     (p) =>
-      `[${p.key}] ${p.name} (${p.group})\n  단계: ${p.steps.map((s, i) => `${i + 1}=${s}`).join(' / ')}\n  가점 신호: ${p.plus}\n  감점 신호: ${p.minus}`,
+      `[${p.key}] ${p.name} (${p.group})\n  단계: ${(p.askSteps ?? p.steps).map((s, i) => `${i + 1}=${s}`).join(' / ')}\n  가점 신호: ${p.plus}\n  감점 신호: ${p.askMinus ?? p.minus}`,
   ).join('\n');
 }

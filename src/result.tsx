@@ -119,11 +119,9 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
     ? fair
       ? `에 올리면 적당해요.${r.price.verdict && r.price.asking ? ` 적어 주신 ${money(r.price.asking)}은 ${r.price.verdict}` : ''}`
       : '비교할 시세를 알 수 없는 물건이에요.'
-    : r.price.verdict
-      ? fair
-        ? `이 상태면 ${fair}이 적당해요.`
-        : r.price.line
-      : '비교할 같은 모델 매물이 화면에 없었어요.';
+    : fair
+      ? `이 상태면 ${fair}이 적당해요.`
+      : '비교할 시세를 알 수 없는 물건이에요.';
 
   return (
     <View style={{ flex: 1, backgroundColor: C.white }}>
@@ -176,7 +174,12 @@ export function LiveResultScreen({ navigation }: NativeStackScreenProps<RootStac
               <T size={15} color={C.sub}>
                 {under}
               </T>
-              {r.price.step > 0 && (
+              {(r.price.newPrice ?? 0) > 0 && (
+                <T size={13} color={C.sub}>
+                  새 제품은 약 {money(r.price.newPrice ?? 0)}이에요
+                </T>
+              )}
+              {r.price.fairHigh > 0 && (
                 <T size={12} color={C.mute}>
                   {r.price.line}
                   {r.price.basis === 'AI가 아는 시세' ? ' · AI가 아는 시세 기준(추정)' : ''}
