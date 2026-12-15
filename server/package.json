@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "latest",
+    "@vercel/blob": "^2.9.0",
     "zod": "^4.0.0"
   }
 }

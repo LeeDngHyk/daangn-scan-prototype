@@ -1,0 +1,6 @@
+# Vercel 에 올리지 않는 것: 비밀 값과, 내 PC의 서버가 실행 중에 만든 자료
+.env
+.env.*
+records.json
+scan-cache.json
+node_modules

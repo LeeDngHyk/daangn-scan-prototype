@@ -3,11 +3,14 @@
 // 판매자가 그 코드를 당근 판매글 본문에 적으면, 구매자가 그 매물을 스캔할 때 기록을 찾아 함께 보여 준다.
 // 사진은 저장하지 않는다. 남기는 것은 등급·찾은 하자·확인하지 못한 곳뿐이다.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'records.json');
+// Vercel 에서는 코드가 있는 폴더에 쓸 수 없어서 임시 폴더를 쓴다 (서버가 쉬었다 깨면 기록이 비워진다).
+const DIR = process.env.VERCEL ? os.tmpdir() : path.dirname(fileURLToPath(import.meta.url));
+const FILE = path.join(DIR, 'records.json');
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 0/O, 1/I처럼 헷갈리는 글자는 뺀다
 export const CODE_PATTERN = /^[A-Z2-9]{5}$/;
 

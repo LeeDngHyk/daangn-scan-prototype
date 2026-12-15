@@ -88,13 +88,31 @@ function publish(api, message) {
   return true;
 }
 
+// 켜기 전에 설정에 들어 있던 서버 주소. 클라우드에 올려 둔 서버 주소가 있었다면 끌 때 그 주소로 되돌린다.
+// (지난번 터널 주소가 남아 있던 경우는 죽은 주소이므로 비운다.)
+let previous = '';
+function rememberPrevious() {
+  try {
+    const api = JSON.parse(fs.readFileSync(CONFIG, 'utf8')).api ?? '';
+    previous = /trycloudflare\.com/.test(api) ? '' : api;
+  } catch {
+    previous = '';
+  }
+}
+
 let closing = false;
 function close(reason) {
   if (closing) return;
   closing = true;
   console.log(`\n${reason} 직접 스캔을 끄는 중…`);
   try {
-    if (publish('', '직접 스캔 끄기')) console.log('체험판 설정에서 서버 주소를 비웠어요. 1~2분 뒤부터 샘플 체험만 보여요.');
+    if (publish(previous, '직접 스캔 끄기')) {
+      console.log(
+        previous
+          ? `체험판 설정을 원래 서버 주소(${previous})로 되돌렸어요. 1~2분 뒤에 반영돼요.`
+          : '체험판 설정에서 서버 주소를 비웠어요. 1~2분 뒤부터 샘플 체험만 보여요.',
+      );
+    }
   } catch (e) {
     console.error('설정을 되돌려 올리지 못했어요. 그래도 체험판은 서버가 꺼진 것을 알아채고 안내문을 보여 줘요.\n', e.message);
   }
@@ -185,6 +203,7 @@ if (!(await waitFor(() => tunnelHealth(url), 90))) {
 console.log(`인터넷 주소: ${url}`);
 
 // 3) 체험판 설정에 적어 올리기
+rememberPrevious();
 publish(url, '직접 스캔 켜기');
 console.log('체험판 설정에 주소를 올렸어요. 반영되기를 기다리는 중… (1~2분)');
 const live = await waitFor(async () => {
