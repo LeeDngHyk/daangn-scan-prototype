@@ -164,6 +164,16 @@ export async function requestScan(shots: Shot[], mode: Mode, note: Note, fresh =
 }
 
 const MAX_SIDE = 1568; // 이보다 크면 줄여서 보낸다 (전송량·비용을 줄이고, 글자는 충분히 읽힌다)
+// 클라우드 서버(Vercel)는 요청 하나를 4.5MB까지만 받는다. 사진 6장을 한꺼번에 보내도 넘지 않도록
+// 사진 한 장을 이 글자 수(약 480KB) 안으로 맞춘다. 6장이면 3.9MB쯤이다.
+const MAX_SHOT_CHARS = 640_000;
+const SHRINK_STEPS: [number, number][] = [
+  [MAX_SIDE, 0.85],
+  [MAX_SIDE, 0.72],
+  [MAX_SIDE, 0.6],
+  [1280, 0.6],
+  [1024, 0.55],
+];
 
 /** 웹: 캔버스로 줄여 JPEG로 바꾼다. */
 function shrinkOnWeb(uri: string): Promise<Shot> {
@@ -171,12 +181,17 @@ function shrinkOnWeb(uri: string): Promise<Shot> {
     const g = globalThis as any;
     const img = new g.Image();
     img.onload = () => {
-      const scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
-      const canvas = g.document.createElement('canvas');
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl: string = canvas.toDataURL('image/jpeg', 0.85);
+      // 보통은 첫 번째 설정에서 끝난다. 무늬가 많아 용량이 큰 사진만 화질을 낮추고, 그래도 크면 크기를 줄인다.
+      let dataUrl = '';
+      for (const [side, quality] of SHRINK_STEPS) {
+        const scale = Math.min(1, side / Math.max(img.width, img.height));
+        const canvas = g.document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+        if (dataUrl.length <= MAX_SHOT_CHARS) break;
+      }
       resolve({ uri: dataUrl, mediaType: 'image/jpeg', data: dataUrl.slice(dataUrl.indexOf(',') + 1) });
     };
     img.onerror = () => reject(new Error('사진을 읽지 못했어요.'));
